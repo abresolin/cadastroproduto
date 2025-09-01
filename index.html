@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <table border="1">
+            <tr>
+                <th>nomes</th>
+                <th>matriculas</th>
+                <th>notas</th>
+                <th>situação</th>
+            </tr>
+
+            <tbody id="corpo"> </tbody>
+
+
+    </div>
+
+    </table>
+
+    <div id="sumir">
+
+        <button onclick="sumir()">sumir</button>
+
+    </div>
+
+    <div id="aparecer" class="hidden">
+    <button onclick="aparecer()">aparecer</button>
+
+    </div>
+   
+   
+
+
+
+
+    <br><br>
+
+    <script>
+        function sumir() {
+           document.getElementById("corpo").classList.add("hidden")
+            document.getElementById("aparecer").classList.remove("hidden")
+        }
+        function aparecer() {
+
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+        //criação de vetores
+        let nomes = ["ana", "maria", "fabio", "roger"]
+        let matriculas = [1111, 2222, 3333, 4444]
+        let notas = [5, 9, 8, 3]
+        let situação = ["reprovado", "aprovado", "aprovado", "reprovado"]
+
+        const corpo = document.getElementById('corpo')
+        for (let i = 0; i < nomes.length; i++) {
+            const linha = document.createElement("tr")
+            linha.innerHTML = `
+    <td>${nomes[i]}</td>
+     <td>${matriculas[i]}</td>
+     <td>${notas[i]}</td>
+      <td>${situação[i]}</td>
+        `
+            corpo.appendChild(linha)
+        }
+    </script>
+</body>
+
+</html>
